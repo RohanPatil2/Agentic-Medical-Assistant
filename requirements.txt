@@ -1,0 +1,51 @@
+# =============================================================================
+# Agentic RAG Medical Assistant — Runtime Dependencies
+# =============================================================================
+# Install: pip install -r requirements.txt
+# Python: >= 3.11 recommended (uses modern type hint syntax)
+# =============================================================================
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0       # ASGI server with uvloop + httptools for performance
+python-multipart>=0.0.9         # Required for form data parsing in FastAPI
+jinja2>=3.1.4                   # HTML template rendering
+
+# ── Configuration & Validation ────────────────────────────────────────────────
+pydantic>=2.7.0
+pydantic-settings>=2.3.0        # BaseSettings for env-var configuration
+python-dotenv>=1.0.1            # .env file loading
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+structlog>=24.2.0               # Structured, context-aware logging
+
+# ── LangChain Ecosystem ───────────────────────────────────────────────────────
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-community>=0.2.0      # PDF loaders, Wikipedia tool, RedisChatMessageHistory
+langchain-ollama>=0.1.0         # Ollama LLM integration
+langchain-huggingface>=0.0.3    # HuggingFace embeddings wrapper
+langchain-chroma>=0.1.2         # LangChain ↔ ChromaDB bridge
+langchain-groq>=0.1.6           # Groq LLM integration
+
+# ── Agentic Orchestration ─────────────────────────────────────────────────────
+langgraph>=0.1.14               # LangGraph state machine orchestration
+
+# ── Vector Store & Embeddings ─────────────────────────────────────────────────
+chromadb>=0.5.0                 # Local ChromaDB vector database
+sentence-transformers>=3.0.0   # all-MiniLM-L6-v2 embedding model
+
+# ── Document Processing ───────────────────────────────────────────────────────
+pypdf>=4.2.0                    # PDF text extraction for document ingestion
+
+# ── Session Storage ───────────────────────────────────────────────────────────
+redis>=5.0.6                    # Redis client for chat history persistence
+
+# ── Reliability ───────────────────────────────────────────────────────────────
+tenacity>=8.3.0                 # Retry logic with exponential backoff
+
+# ── Evaluation (Fine-tuning notebooks only — not required for serving) ────────
+datasets>=2.20.0
+evaluate>=0.4.2
+nltk>=3.8.1
+rouge_score>=0.1.2

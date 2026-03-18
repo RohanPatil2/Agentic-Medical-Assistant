@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Python virtual env
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local-only vector DB artifacts
+RAG/chroma/
+
+# Local-only medical corpora and assets (keep repo lightweight)
+RAG/data/
+
+# Training artifacts/notebooks and docs (Colab only / optional assets)
+Fine-Tuning/
+docs/
+*.ipynb
+
+# OS/editor
+.DS_Store
+*.swp
+
